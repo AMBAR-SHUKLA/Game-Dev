@@ -2,7 +2,7 @@
 
 A cinematic, single-page developer portfolio focused on **Game Development**, **Backend Engineering**, **Cybersecurity**, and **Software Testing**.
 
-## 🚀 Live Features
+##  Live Features
 - **Hero video** auto-plays on load (YouTube, muted) · pauses when scrolled away · resumes on return
 - **4 Game Showcases** — each level of *Mystery Temple Run* presented as its own game with image carousels + demo video
 - **Clickable navigation** — all nav links scroll smoothly to their sections
@@ -11,7 +11,7 @@ A cinematic, single-page developer portfolio focused on **Game Development**, **
 - **Scroll-reveal animations** and animated skill bars
 - **Animated star-field** background canvas
 
-## 📁 File Structure
+##  File Structure
 
 ```
 portfolio/
@@ -37,16 +37,13 @@ portfolio/
     └── game4-helicopters-squad.png
 ```
 
-## 🌐 Deploy to GitHub Pages
+## 🌐  GitHub Pages
 
-1. Push this folder to a GitHub repo (e.g. `ambar-shukla-portfolio`)
-2. Go to **Settings → Pages → Branch: main / root**
-3. Your portfolio goes live at `https://<username>.github.io/ambar-shukla-portfolio/`
+https://ambar-shukla.github.io/Game-Dev/
 
-## ✏️ Adding More Games
 
-In `index.html`, duplicate a `.game-card` block inside `#games → .games-grid`.  
-Update the image paths in `images/`, carousel IDs, and YouTube video ID in `openModal('VIDEO_ID')`.
+Portfolio is live at `https://ambar-shukla.github.io/Game-Dev/`
+
 
 ## 📸 Image Naming Convention
 
@@ -57,4 +54,4 @@ All images use kebab-case: `game{N}-description.png`
 - `game4-*` → War Theater  
 
 ---
-Built with pure HTML · CSS · JavaScript · YouTube IFrame API · No frameworks required.
+Built with  HTML · CSS · JavaScript · YouTube IFrame API ·
