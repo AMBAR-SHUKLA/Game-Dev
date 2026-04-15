@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambar Shukla — Game Developer & Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8cc7a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --deep: #05080f;
+  --surface: #090d1a;
+  --surface2: #0f1224;
+  --surface3: #141829;
+  --text: #eeeaff;
+  --muted: #7e88b4;
+  --blue: #3d8fe8;
+  --purple: #8b5cf6;
+  --teal: #06b6d4;
+  --red: #ef4444;
+  --green: #22c55e;
+  --nav-h: 64px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::selection { background: rgba(201,168,76,0.3); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== STAR CANVAS ===== */
+#starCanvas {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: 0.4;
+}
+
+/* ===== NAVIGATION ===== */
+#mainNav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(5,8,15,0.7);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  transition: background 0.4s;
+}
+#mainNav.scrolled { background: rgba(5,8,15,0.95); }
+.nav-logo {
+  font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.12em; cursor: pointer;
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-link {
+  font-family: 'Cinzel', serif; font-size: 11px; font-weight: 400;
+  letter-spacing: 0.14em; color: var(--muted); cursor: pointer;
+  transition: color 0.2s; text-transform: uppercase;
+  position: relative; padding-bottom: 2px;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+  background: var(--gold); transition: width 0.3s;
+}
+.nav-link:hover, .nav-link.active { color: var(--gold); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-burger {
+  display: none; background: none; border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold); width: 38px; height: 38px; cursor: pointer;
+  font-size: 18px; border-radius: 4px;
+}
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: rgba(5,8,15,0.97); z-index: 999;
+  flex-direction: column; padding: 24px 40px; gap: 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link { font-size: 14px; }
+
+/* ===== SECTION BASE ===== */
+section { position: relative; z-index: 1; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 96px 40px; }
+.section-eyebrow {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 42px);
+  font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.1;
+}
+.section-divider {
+  width: 64px; height: 2px; margin: 16px 0 48px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ===== HERO ===== */
+#hero {
+  position: relative; width: 100%; height: 100vh;
+  min-height: 600px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  background: #050810;
+}
+.hero-video-wrap iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 177.78vh;
+  height: 100vh;
+  min-width: 100vw;
+  min-height: 56.25vw;
+  pointer-events: none;
+  border: none;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(5,8,15,0.5) 0%,
+    rgba(5,8,15,0.3) 40%,
+    rgba(5,8,15,0.7) 75%,
+    rgba(5,8,15,1) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 24px;
+  max-width: 800px;
+}
+.hero-eyebrow {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fadeSlideUp 1s ease 0.3s both;
+}
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(52px, 11vw, 120px);
+  font-weight: 900; line-height: 0.95;
+  color: #fff;
+  text-shadow: 0 0 60px rgba(201,168,76,0.25), 0 0 120px rgba(201,168,76,0.1);
+  animation: fadeSlideUp 1s ease 0.5s both;
+}
+.hero-title span { color: var(--gold); }
+.hero-sub {
+  font-family: 'Crimson Pro', serif; font-size: 18px; font-style: italic;
+  color: var(--muted); margin-top: 16px; font-weight: 300;
+  animation: fadeSlideUp 1s ease 0.7s both;
+}
+.hero-cta-group {
+  display: flex; gap: 16px; justify-content: center; margin-top: 36px;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 1s ease 0.9s both;
+}
+.btn-primary {
+  font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 14px 32px; cursor: pointer;
+  background: var(--gold); color: #05080f;
+  border: none; border-radius: 3px;
+  transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+.btn-outline {
+  font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 14px 32px; cursor: pointer;
+  background: transparent; color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.5); border-radius: 3px;
+  transition: all 0.3s;
+}
+.btn-outline:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-2px); }
+.hero-scroll-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center;
+  gap: 8px; opacity: 0.5;
+  animation: fadeSlideUp 1s ease 1.2s both;
+}
+.hero-scroll-hint span {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  letter-spacing: 0.3em; color: var(--gold);
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.3; transform:scaleY(1)} 50%{opacity:1; transform:scaleY(1.3)} }
+
+/* ===== ABOUT ===== */
+#about { background: var(--surface); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px;
+  align-items: center;
+}
+.avatar-wrap { display: flex; justify-content: center; }
+.avatar-hex-wrap {
+  position: relative; width: 220px; height: 220px;
+}
+.avatar-hex-bg {
+  width: 220px; height: 220px;
+  clip-path: polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.avatar-initials {
+  font-family: 'Cinzel', serif; font-size: 56px; font-weight: 900;
+  color: var(--gold); opacity: 0.85;
+}
+.avatar-ring {
+  position: absolute; inset: -6px;
+  clip-path: polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);
+  background: linear-gradient(135deg, var(--gold), var(--purple), var(--blue), var(--gold));
+  z-index: -1; animation: ringRotate 8s linear infinite;
+}
+@keyframes ringRotate { to { filter: hue-rotate(360deg); } }
+.status-badge {
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+  background: #0a2e0a; border: 1px solid #22c55e;
+  color: #22c55e; font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; padding: 4px 12px;
+  border-radius: 20px; white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+}
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.about-text { }
+.about-text p {
+  font-size: 17px; line-height: 1.85; color: var(--muted); margin-bottom: 16px;
+  font-weight: 300;
+}
+.about-text p strong { color: var(--text); font-weight: 400; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.atag {
+  padding: 5px 14px; border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 0.05em; color: var(--gold);
+  transition: all 0.2s;
+}
+.atag:hover { background: var(--gold-dim); border-color: var(--gold); }
+.edu-block {
+  margin-top: 32px; padding: 20px; background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 8px;
+}
+.edu-title {
+  font-family: 'Cinzel', serif; font-size: 13px; color: var(--text);
+  margin-bottom: 4px; font-weight: 600;
+}
+.edu-sub { font-size: 14px; color: var(--muted); font-weight: 300; }
+.edu-meta {
+  display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap;
+}
+.edu-chip {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  background: rgba(201,168,76,0.08); color: var(--gold);
+  padding: 3px 10px; border-radius: 4px;
+}
+
+/* ===== GAMES SECTION ===== */
+#games { background: var(--deep); }
+.games-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+}
+.game-card {
+  background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s, box-shadow 0.4s;
+  cursor: default;
+}
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.game-card.theme-gold:hover { border-color: rgba(201,168,76,0.4); box-shadow: 0 20px 60px rgba(201,168,76,0.1); }
+.game-card.theme-blue:hover { border-color: rgba(61,143,232,0.4); box-shadow: 0 20px 60px rgba(61,143,232,0.1); }
+.game-card.theme-purple:hover { border-color: rgba(139,92,246,0.4); box-shadow: 0 20px 60px rgba(139,92,246,0.1); }
+.game-card.theme-olive:hover { border-color: rgba(101,163,13,0.4); box-shadow: 0 20px 60px rgba(101,163,13,0.1); }
+.game-card.theme-teal:hover { border-color: rgba(6,182,212,0.4); box-shadow: 0 20px 60px rgba(6,182,212,0.12); }
+.game-card.theme-amber:hover { border-color: rgba(251,146,60,0.4); box-shadow: 0 20px 60px rgba(251,146,60,0.12); }
+
+/* Carousel */
+.carousel-wrap { position: relative; overflow: hidden; height: 240px; }
+.carousel-slides { display: flex; transition: transform 0.6s cubic-bezier(.4,0,.2,1); height: 100%; }
+.carousel-slide {
+  min-width: 100%; height: 100%;
+  background: var(--surface3);
+  position: relative;
+}
+.carousel-slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+.carousel-slide .slide-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(5,8,15,0.9), transparent);
+  padding: 24px 16px 10px;
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  letter-spacing: 0.2em; color: rgba(255,255,255,0.5);
+}
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; background: rgba(5,8,15,0.7);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 50%;
+  color: #fff; cursor: pointer; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; transition: all 0.2s; opacity: 0;
+}
+.carousel-wrap:hover .carousel-btn { opacity: 1; }
+.carousel-btn:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+.carousel-dots {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 5;
+}
+.carousel-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.3); cursor: pointer;
+  transition: all 0.2s;
+}
+.carousel-dot.active { background: var(--gold); transform: scale(1.3); }
+
+/* Game Info */
+.game-info { padding: 20px 22px 22px; }
+.game-series {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.game-title {
+  font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700;
+  color: #fff; margin-bottom: 6px;
+}
+.game-title.theme-gold { color: var(--gold-light); }
+.game-title.theme-blue { color: #7ab8ff; }
+.game-title.theme-purple { color: #c4b5fd; }
+.game-title.theme-olive { color: #bef264; }
+.game-title.theme-teal { color: #67e8f9; }
+.game-title.theme-amber { color: #fdba74; }
+.game-desc {
+  font-size: 14px; color: var(--muted); line-height: 1.75;
+  font-weight: 300; margin-bottom: 14px;
+}
+.game-features {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+}
+.feat-tag {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  padding: 3px 10px; border-radius: 4px; letter-spacing: 0.05em;
+}
+.feat-tag.g { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+.feat-tag.b { background: rgba(61,143,232,0.1); color: #7ab8ff; border: 1px solid rgba(61,143,232,0.2); }
+.feat-tag.p { background: rgba(139,92,246,0.1); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.2); }
+.feat-tag.o { background: rgba(101,163,13,0.1); color: #bef264; border: 1px solid rgba(101,163,13,0.2); }
+.feat-tag.t { background: rgba(6,182,212,0.1); color: #67e8f9; border: 1px solid rgba(6,182,212,0.2); }
+.feat-tag.a { background: rgba(251,146,60,0.1); color: #fdba74; border: 1px solid rgba(251,146,60,0.2); }
+.game-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06);
+}
+.game-engine {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  color: var(--muted); display: flex; align-items: center; gap: 6px;
+}
+.engine-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+.watch-btn {
+  font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  padding: 7px 18px; border-radius: 4px; border: none;
+  display: flex; align-items: center; gap: 7px; transition: all 0.3s;
+}
+.watch-btn.wg { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+.watch-btn.wb { background: rgba(61,143,232,0.15); color: #7ab8ff; border: 1px solid rgba(61,143,232,0.3); }
+.watch-btn.wp { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.3); }
+.watch-btn.wo { background: rgba(101,163,13,0.15); color: #bef264; border: 1px solid rgba(101,163,13,0.3); }
+.watch-btn.wt { background: rgba(6,182,212,0.15); color: #67e8f9; border: 1px solid rgba(6,182,212,0.3); }
+.watch-btn.wa { background: rgba(251,146,60,0.15); color: #fdba74; border: 1px solid rgba(251,146,60,0.3); }
+.watch-btn:hover { transform: scale(1.05); }
+.play-icon {
+  width: 0; height: 0; border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+/* ===== SOFTWARE PROJECTS ===== */
+#software { background: var(--surface); }
+.software-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.proj-card {
+  background: var(--surface2); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 24px; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.proj-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c, var(--gold)), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.proj-card:hover::before { opacity: 1; }
+.proj-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+.proj-card[data-color="gold"] { --c: var(--gold); }
+.proj-card[data-color="purple"] { --c: var(--purple); }
+.proj-card[data-color="teal"] { --c: var(--teal); }
+.proj-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 14px;
+}
+.proj-icon.gold { background: rgba(201,168,76,0.12); }
+.proj-icon.purple { background: rgba(139,92,246,0.12); }
+.proj-icon.teal { background: rgba(6,182,212,0.12); }
+.proj-name {
+  font-family: 'Cinzel', serif; font-size: 15px; font-weight: 600;
+  color: #fff; margin-bottom: 8px; line-height: 1.3;
+}
+.proj-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.75;
+  font-weight: 300; margin-bottom: 14px;
+}
+.proj-stack { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.stack-tag {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  color: var(--muted); padding: 2px 8px; border-radius: 3px;
+}
+.proj-link {
+  font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.1em;
+  color: var(--gold); display: inline-flex; align-items: center; gap: 6px;
+  transition: gap 0.2s;
+}
+.proj-link:hover { gap: 10px; }
+
+/* ===== SKILLS ===== */
+#skills { background: var(--deep); }
+.skills-tabs { display: flex; gap: 0; margin-bottom: 40px; flex-wrap: wrap; }
+.skill-tab {
+  font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.08);
+  background: transparent; color: var(--muted);
+  transition: all 0.3s;
+}
+.skill-tab:first-child { border-radius: 6px 0 0 6px; }
+.skill-tab:last-child { border-radius: 0 6px 6px 0; }
+.skill-tab.active {
+  background: var(--gold-dim); color: var(--gold);
+  border-color: rgba(201,168,76,0.3);
+}
+.skill-tab:hover:not(.active) { color: var(--text); background: rgba(255,255,255,0.04); }
+.skill-panel { display: none; }
+.skill-panel.active { display: block; }
+.skill-panel-header { margin-bottom: 28px; }
+.skill-panel-title {
+  font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700;
+  color: #fff; margin-bottom: 4px;
+}
+.skill-panel-sub { font-size: 15px; color: var(--muted); font-style: italic; font-weight: 300; }
+.skills-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.skill-row {
+  background: var(--surface2); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px; padding: 14px 16px;
+  transition: border-color 0.2s;
+}
+.skill-row:hover { border-color: rgba(201,168,76,0.2); }
+.skill-row-name {
+  font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.06em;
+  color: var(--text); margin-bottom: 10px;
+}
+.skill-bar-track {
+  height: 3px; background: rgba(255,255,255,0.06);
+  border-radius: 2px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; border-radius: 2px; width: 0%;
+  transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+.sf-gold { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.sf-blue { background: linear-gradient(90deg, #3d8fe8, #7ab8ff); }
+.sf-purple { background: linear-gradient(90deg, #7c3aed, #c4b5fd); }
+.sf-teal { background: linear-gradient(90deg, #0891b2, #67e8f9); }
+.skill-pct {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  color: var(--muted); margin-top: 5px; text-align: right;
+}
+
+/* Extra: Certs & Achievements Row */
+.extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+.extras-block-title {
+  font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.cert-list { display: flex; flex-direction: column; gap: 10px; }
+.cert-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 6px;
+  transition: border-color 0.2s;
+}
+.cert-item:hover { border-color: rgba(201,168,76,0.2); }
+.cert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.cert-name { font-size: 13px; color: var(--text); font-weight: 300; }
+.cert-issuer { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.achieve-list { display: flex; flex-direction: column; gap: 10px; }
+.achieve-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 14px; background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 6px;
+}
+.achieve-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.achieve-text { font-size: 13px; color: var(--text); font-weight: 300; line-height: 1.5; }
+
+/* ===== CONTACT ===== */
+#contact { background: var(--surface); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-quote {
+  font-family: 'Crimson Pro', serif; font-size: 22px; font-style: italic;
+  font-weight: 300; color: var(--muted); line-height: 1.65;
+  border-left: 2px solid var(--gold); padding-left: 20px; margin-bottom: 28px;
+}
+.contact-avail {
+  background: var(--surface2); border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px; padding: 20px;
+}
+.contact-avail-title {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  letter-spacing: 0.2em; color: var(--gold); margin-bottom: 12px;
+}
+.avail-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.avail-tag {
+  font-size: 13px; color: var(--muted); padding: 4px 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px; font-weight: 300;
+}
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.clink {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px; transition: all 0.3s; cursor: pointer;
+}
+.clink:hover { border-color: rgba(201,168,76,0.3); transform: translateX(4px); }
+.clink-icon {
+  width: 38px; height: 38px; border-radius: 8px;
+  background: rgba(201,168,76,0.1); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+}
+.clink-icon svg { width: 18px; height: 18px; stroke: var(--gold); }
+.clink-label {
+  font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; color: var(--text);
+}
+.clink-val { font-size: 13px; color: var(--muted); font-weight: 300; margin-top: 1px; }
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 32px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  background: var(--deep);
+}
+.footer-logo {
+  font-family: 'Cinzel', serif; font-size: 13px;
+  color: var(--gold); letter-spacing: 0.1em;
+}
+.footer-right {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  color: var(--muted);
+}
+
+/* ===== VIDEO MODAL ===== */
+#videoModal {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  align-items: center; justify-content: center;
+}
+#videoModal.open { display: flex; }
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(5,8,15,0.92); backdrop-filter: blur(8px);
+}
+.modal-content {
+  position: relative; z-index: 1;
+  width: min(880px, 95vw);
+  aspect-ratio: 16/9;
+  background: #000; border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,168,76,0.2);
+}
+.modal-content iframe {
+  width: 100%; height: 100%; border: none;
+}
+.modal-close {
+  position: absolute; top: -44px; right: 0; z-index: 2;
+  background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold); width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer;
+  font-size: 20px; line-height: 1; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: rgba(201,168,76,0.3); transform: scale(1.1); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .software-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .extras-grid { grid-template-columns: 1fr; }
+  #research .section-inner > .reveal > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  #research .section-inner > .reveal > div > div:last-child {
+    padding: 24px !important;
+  }
+}
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .section-inner { padding: 64px 20px; }
+  footer { flex-direction: column; text-align: center; }
+  .hero-title { font-size: clamp(44px, 15vw, 80px); }
+  .skills-tabs { flex-direction: column; }
+  .skill-tab { border-radius: 0 !important; }
+  .skill-tab:first-child { border-radius: 6px 6px 0 0 !important; }
+  .skill-tab:last-child { border-radius: 0 0 6px 6px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ STAR CANVAS ═══ -->
+<canvas id="starCanvas"></canvas>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="navScroll('hero')">✦ AMBAR SHUKLA</div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="navScroll('hero')">Home</a>
+    <a class="nav-link" onclick="navScroll('about')">About</a>
+    <a class="nav-link" onclick="navScroll('games')">Games</a>
+    <a class="nav-link" onclick="navScroll('software')">Software</a>
+    <a class="nav-link" onclick="navScroll('research')">Research</a>
+    <a class="nav-link" onclick="navScroll('skills')">Skills</a>
+    <a class="nav-link" onclick="navScroll('contact')">Contact</a>
+  </div>
+  <button class="nav-burger" id="navBurger" onclick="toggleMenu()">&#9776;</button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-link" onclick="navScroll('hero');toggleMenu()">Home</a>
+  <a class="nav-link" onclick="navScroll('about');toggleMenu()">About</a>
+  <a class="nav-link" onclick="navScroll('games');toggleMenu()">Games</a>
+  <a class="nav-link" onclick="navScroll('software');toggleMenu()">Software</a>
+  <a class="nav-link" onclick="navScroll('research');toggleMenu()">Research</a>
+  <a class="nav-link" onclick="navScroll('skills');toggleMenu()">Skills</a>
+  <a class="nav-link" onclick="navScroll('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" style="scroll-margin-top:0">
+  <div class="hero-video-wrap" id="heroVideoWrap">
+    <div id="hero-yt-player"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Game Developer &nbsp;·&nbsp; Software Engineer &nbsp;·&nbsp; Cybersecurity</div>
+    <h1 class="hero-title">AMBAR<br><span>SHUKLA</span></h1>
+    <p class="hero-sub">Crafting immersive worlds &nbsp;·&nbsp; Engineering robust systems &nbsp;·&nbsp; Securing digital frontiers</p>
+    <div class="hero-cta-group">
+      <a class="btn-primary" onclick="navScroll('games')">Explore Games</a>
+      <a class="btn-outline" onclick="navScroll('contact')">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" style="scroll-margin-top:64px">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">The Architect</div>
+      <div class="section-title">About Me</div>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="avatar-wrap reveal-left">
+        <div class="avatar-hex-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar-hex-bg">
+            <div class="avatar-initials">AS</div>
+          </div>
+          <div class="status-badge">
+            <div class="status-dot"></div>
+            OPEN TO OPPORTUNITIES
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="about-text">
+          <p>I'm <strong>Ambar Shukla</strong>, a final-year Computer Science undergraduate at Lovely Professional University, driven by an obsession for building things that matter — immersive games, resilient backends, and airtight security tools.</p>
+          <p>My Unity work spans entire <strong>game universes</strong>: from ancient desert temples to cosmic space stations and war-torn battlefields. Each level is engineered with procedural generation, physics, and biome-specific audio to create its own distinct experience.</p>
+          <p>On the engineering side, I architect <strong>high-throughput backend systems</strong> in Python and C++, design multi-agent AI workflows, and build automated vulnerability scanners. I believe the same precision that makes a game feel polished makes a system trustworthy.</p>
+        </div>
+        <div class="about-tags">
+          <span class="atag">Unity 6</span>
+          <span class="atag">C# / C++</span>
+          <span class="atag">Python</span>
+          <span class="atag">Java</span>
+          <span class="atag">FastAPI</span>
+          <span class="atag">LangChain</span>
+          <span class="atag">Docker</span>
+          <span class="atag">OWASP ZAP</span>
+          <span class="atag">AWS</span>
+          <span class="atag">Game Design</span>
+        </div>
+        <div class="edu-block" style="margin-top:28px">
+          <div class="edu-title">B.Tech Computer Science &amp; Engineering</div>
+          <div class="edu-sub">Lovely Professional University, Phagwara, Punjab &nbsp;·&nbsp; Since Aug 2022</div>
+          <div class="edu-meta">
+            <span class="edu-chip">CGPA: 7.0</span>
+            <span class="edu-chip">Software Dev Intern @ Board Infinity</span>
+            <span class="edu-chip">Top 10% Coder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GAMES ═══ -->
+<section id="games" style="scroll-margin-top:64px">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Mystery Temple Run · Game Series</div>
+      <div class="section-title">Three Games. Nine Worlds.</div>
+      <div class="section-divider"></div>
+      <p style="font-size:16px;color:var(--muted);font-weight:300;max-width:760px;margin-bottom:48px;font-style:italic">Built in Unity 6 — from a four-world mythic endless runner to a full-scale ancient naval defense and a modern desert warfare simulation. Each is a distinct project engineered with its own mechanics, visual identity, and audio design.</p>
+    </div>
+
+    <!-- MTR series label -->
+    <div class="reveal" style="margin-bottom:28px">
+      <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.18);border-radius:6px;padding:10px 20px">
+        <span style="font-size:18px">🏛️</span>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--gold)">Mystery Temple Run — Game Series</div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em">4 WORLDS · ENDLESS RUNNER · UNITY 6</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="games-grid">
+
+      <!-- ── GAME 1: Desert Chronicles ── -->
+      <div class="game-card theme-gold reveal">
+        <div class="carousel-wrap" id="c1">
+          <div class="carousel-slides" id="cs1">
+            <div class="carousel-slide">
+              <img src="images/mystery-temple-run-logo.png" alt="Mystery Temple Run Logo" loading="lazy">
+              <div class="slide-label">OFFICIAL LOGO</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game1-runner-road.png" alt="Runner on desert road" loading="lazy">
+              <div class="slide-label">AUTO-RUN MECHANICS</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game1-ancient-pillars.png" alt="Ancient temple pillars" loading="lazy">
+              <div class="slide-label">ANCIENT TEMPLE PILLARS</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game1-temple-door.png" alt="Glowing temple door" loading="lazy">
+              <div class="slide-label">PORTAL GATE ENTRANCE</div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="carouselPrev('cs1','cd1')">&#8249;</button>
+          <button class="carousel-btn next" onclick="carouselNext('cs1','cd1')">&#8250;</button>
+          <div class="carousel-dots" id="cd1">
+            <div class="carousel-dot active" onclick="carouselGoTo('cs1','cd1',0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs1','cd1',1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs1','cd1',2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs1','cd1',3)"></div>
+          </div>
+        </div>
+        <div class="game-info">
+          <div class="game-series">Mystery Temple Run · World 01</div>
+          <div class="game-title theme-gold">Desert Chronicles</div>
+          <div class="game-desc">The origin world — a scorching desert ruin where cobras lurk among skulls and golden coins line a treacherous path toward a glowing stone temple. Progressive speed scaling keeps every run on the edge.</div>
+          <div class="game-features">
+            <span class="feat-tag g">Auto-Run</span>
+            <span class="feat-tag g">Speed Scaling</span>
+            <span class="feat-tag g">Coin System</span>
+            <span class="feat-tag g">Snake Hazards</span>
+            <span class="feat-tag g">Temple Portal</span>
+            <span class="feat-tag g">Procedural Paths</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-engine"><div class="engine-dot"></div> Unity 6 · C#</div>
+            <button class="watch-btn wg" onclick="openModal('mzBsuGwF4jg')">
+              <div class="play-icon"></div> Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GAME 2: Pirate Harbor ── -->
+      <div class="game-card theme-blue reveal" style="transition-delay:0.1s">
+        <div class="carousel-wrap" id="c2">
+          <div class="carousel-slides" id="cs2">
+            <div class="carousel-slide">
+              <img src="images/game2-harbor-dock.png" alt="Harbor dock overview" loading="lazy">
+              <div class="slide-label">HARBOR OVERVIEW</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game2-harbor-chest.png" alt="Harbor with treasure chest" loading="lazy">
+              <div class="slide-label">TREASURE MECHANICS</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game2-medieval-gate.png" alt="Medieval gate with fire" loading="lazy">
+              <div class="slide-label">MEDIEVAL GATE & FIRE</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game2-airship.png" alt="Steampunk airship" loading="lazy">
+              <div class="slide-label">STEAMPUNK AIRSHIP</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game2-dungeon.png" alt="Dark dungeon interior" loading="lazy">
+              <div class="slide-label">UNDERGROUND TAVERN</div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="carouselPrev('cs2','cd2')">&#8249;</button>
+          <button class="carousel-btn next" onclick="carouselNext('cs2','cd2')">&#8250;</button>
+          <div class="carousel-dots" id="cd2">
+            <div class="carousel-dot active" onclick="carouselGoTo('cs2','cd2',0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs2','cd2',1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs2','cd2',2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs2','cd2',3)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs2','cd2',4)"></div>
+          </div>
+        </div>
+        <div class="game-info">
+          <div class="game-series">Mystery Temple Run · World 02</div>
+          <div class="game-title theme-blue">Pirate Harbor</div>
+          <div class="game-desc">Storm-lit docks, ancient stone battlements, and a sky ruled by a steampunk zeppelin. Navigate rain-slicked wooden piers and underground taverns where barrels and treasure chests define every obstacle.</div>
+          <div class="game-features">
+            <span class="feat-tag b">Storm Atmosphere</span>
+            <span class="feat-tag b">Harbor Physics</span>
+            <span class="feat-tag b">Barrel Obstacles</span>
+            <span class="feat-tag b">Airship Event</span>
+            <span class="feat-tag b">Dynamic Lighting</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-engine"><div class="engine-dot"></div> Unity 6 · C#</div>
+            <button class="watch-btn wb" onclick="openModal('lwj7hU5yuSk')">
+              <div class="play-icon"></div> Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GAME 3: Cosmic Frontier ── -->
+      <div class="game-card theme-purple reveal" style="transition-delay:0.15s">
+        <div class="carousel-wrap" id="c3">
+          <div class="carousel-slides" id="cs3">
+            <div class="carousel-slide">
+              <img src="images/game3-space-earth.png" alt="Space with Sun and Earth" loading="lazy">
+              <div class="slide-label">SOLAR SYSTEM BACKDROP</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game3-cockpit.png" alt="Spaceship cockpit HUD" loading="lazy">
+              <div class="slide-label">COCKPIT HUD SYSTEM</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game3-space-station.png" alt="Space station interior" loading="lazy">
+              <div class="slide-label">SPACE STATION INTERIOR</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game3-chess.png" alt="Cosmic chess battlefield" loading="lazy">
+              <div class="slide-label">COSMIC ARENA</div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="carouselPrev('cs3','cd3')">&#8249;</button>
+          <button class="carousel-btn next" onclick="carouselNext('cs3','cd3')">&#8250;</button>
+          <div class="carousel-dots" id="cd3">
+            <div class="carousel-dot active" onclick="carouselGoTo('cs3','cd3',0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs3','cd3',1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs3','cd3',2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs3','cd3',3)"></div>
+          </div>
+        </div>
+        <div class="game-info">
+          <div class="game-series">Mystery Temple Run · World 03</div>
+          <div class="game-title theme-purple">Cosmic Frontier</div>
+          <div class="game-desc">A sci-fi odyssey set against a blazing sun and night-side Earth. Pilot a sleek spacecraft, navigate nebula-lit space stations, and face off on cosmic arena floors where every step echoes across starfields.</div>
+          <div class="game-features">
+            <span class="feat-tag p">Zero-Gravity Feel</span>
+            <span class="feat-tag p">HUD System</span>
+            <span class="feat-tag p">Radiation Hazards</span>
+            <span class="feat-tag p">Spaceship Assets</span>
+            <span class="feat-tag p">Nebula Skybox</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-engine"><div class="engine-dot"></div> Unity 6 · C#</div>
+            <button class="watch-btn wp" onclick="openModal('3FRRHLrLvE4')">
+              <div class="play-icon"></div> Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GAME 4: War Theater ── -->
+      <div class="game-card theme-olive reveal" style="transition-delay:0.2s">
+        <div class="carousel-wrap" id="c4">
+          <div class="carousel-slides" id="cs4">
+            <div class="carousel-slide">
+              <img src="images/game4-tanks.png" alt="Military tank battlefield" loading="lazy">
+              <div class="slide-label">ARMORED TANK DIVISION</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game4-helicopter-closeup.png" alt="Apache helicopter close-up" loading="lazy">
+              <div class="slide-label">APACHE ASSAULT UNIT</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game4-helicopters-squad.png" alt="Helicopter formation" loading="lazy">
+              <div class="slide-label">HELICOPTER SQUADRON</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game4-castle-plane.png" alt="Castle with stealth bomber" loading="lazy">
+              <div class="slide-label">FORTRESS + STEALTH BOMBER</div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="carouselPrev('cs4','cd4')">&#8249;</button>
+          <button class="carousel-btn next" onclick="carouselNext('cs4','cd4')">&#8250;</button>
+          <div class="carousel-dots" id="cd4">
+            <div class="carousel-dot active" onclick="carouselGoTo('cs4','cd4',0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs4','cd4',1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs4','cd4',2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs4','cd4',3)"></div>
+          </div>
+        </div>
+        <div class="game-info">
+          <div class="game-series">Mystery Temple Run · World 04</div>
+          <div class="game-title theme-olive">War Theater</div>
+          <div class="game-desc">Artillery booms and rotors roar. A world of tank battalions, Apache helicopter squads, and medieval fortresses being bombed by stealth aircraft. Dodge military hardware at full speed in a combat-zone sprint.</div>
+          <div class="game-features">
+            <span class="feat-tag o">Tank AI</span>
+            <span class="feat-tag o">Helicopter Rotors</span>
+            <span class="feat-tag o">Explosion FX</span>
+            <span class="feat-tag o">Military Assets</span>
+            <span class="feat-tag o">Fortress Terrain</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-engine"><div class="engine-dot"></div> Unity 6 · C#</div>
+            <button class="watch-btn wo" onclick="openModal('SCKDUYbo6So')">
+              <div class="play-icon"></div> Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /games-grid -->
+
+    <!-- ── STANDALONE GAMES DIVIDER ── -->
+    <div class="reveal" style="margin-top:72px;margin-bottom:48px">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.25))"></div>
+        <div style="text-align:center">
+          <div class="section-eyebrow" style="margin-bottom:6px">Stand-Alone Titles</div>
+          <div style="font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:#fff">Beyond The Runner</div>
+          <div style="font-size:14px;color:var(--muted);font-style:italic;margin-top:4px;font-weight:300">Two fully independent game projects — different genres, different worlds</div>
+        </div>
+        <div style="flex:1;height:1px;background:linear-gradient(to left,transparent,rgba(201,168,76,0.25))"></div>
+      </div>
+    </div>
+
+    <div class="games-grid">
+
+      <!-- ── GAME 5: Sacred Shores — Ancient Naval Defense ── -->
+      <div class="game-card theme-teal reveal">
+        <div class="carousel-wrap" id="c5">
+          <div class="carousel-slides" id="cs5">
+            <div class="carousel-slide">
+              <img src="images/game5-ravana-bridge-overview.png" alt="Ravana statue at the bridge" loading="lazy">
+              <div class="slide-label">EPIC WORLD OVERVIEW</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game5-ancient-shivling-overview.png" alt="Shivling and Hindu temple overview" loading="lazy">
+              <div class="slide-label">SACRED TEMPLE GROUNDS</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game5-ship-deck-view.png" alt="View from ship deck" loading="lazy">
+              <div class="slide-label">NAVAL SHIP DECK</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game5-temple-cannons.png" alt="Ancient temple with cannons" loading="lazy">
+              <div class="slide-label">CANNON DEFENSE LINE</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game5-warship-river.png" alt="Warship on river" loading="lazy">
+              <div class="slide-label">ENEMY NAVAL FLEET</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game5-forest-ruins-columns.png" alt="Forest ruins with stone columns" loading="lazy">
+              <div class="slide-label">ANCIENT FOREST RUINS</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game5-ancient-ruins-shore.png" alt="Ancient ruins on shore" loading="lazy">
+              <div class="slide-label">SHORELINE BATTLEGROUND</div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="carouselPrev('cs5','cd5')">&#8249;</button>
+          <button class="carousel-btn next" onclick="carouselNext('cs5','cd5')">&#8250;</button>
+          <div class="carousel-dots" id="cd5">
+            <div class="carousel-dot active" onclick="carouselGoTo('cs5','cd5',0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs5','cd5',1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs5','cd5',2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs5','cd5',3)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs5','cd5',4)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs5','cd5',5)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs5','cd5',6)"></div>
+          </div>
+        </div>
+        <div class="game-info">
+          <div class="game-series">Stand-Alone Title · Defense &amp; Strategy</div>
+          <div class="game-title theme-teal">Sacred Shores</div>
+          <div class="game-desc">An ancient world bathed in divinity — a towering Ravana idol guards the river crossing, Shiva temples glow with mystic blue energy, and sailing warships breach the shore. The player must defend sacred landmarks from invading naval forces using cannons, traps, and the power of the gods themselves.</div>
+          <div class="game-features">
+            <span class="feat-tag t">Naval Defense</span>
+            <span class="feat-tag t">Ancient Mythology</span>
+            <span class="feat-tag t">Cannon Mechanics</span>
+            <span class="feat-tag t">Sacred Landmarks</span>
+            <span class="feat-tag t">Enemy AI Ships</span>
+            <span class="feat-tag t">Hindu Architecture</span>
+            <span class="feat-tag t">River Combat</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-engine"><div class="engine-dot"></div> Unity 6 · C#</div>
+            <button class="watch-btn wt" onclick="openModal('lwj7hU5yuSk')">
+              <div class="play-icon"></div> Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GAME 6: Desert Storm — Modern Warfare ── -->
+      <div class="game-card theme-amber reveal" style="transition-delay:0.1s">
+        <div class="carousel-wrap" id="c6">
+          <div class="carousel-slides" id="cs6">
+            <div class="carousel-slide">
+              <img src="images/game6-tanks-helicopters-desert.png" alt="Desert tanks and helicopters at sunset" loading="lazy">
+              <div class="slide-label">COMBINED ARMS ASSAULT</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game6-desert-fort-air-assault.png" alt="Desert fort under air assault" loading="lazy">
+              <div class="slide-label">FORTRESS UNDER SIEGE</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game6-desert-jets-fort.png" alt="Fighter jets at desert fort" loading="lazy">
+              <div class="slide-label">DESERT AIRFIELD</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game6-desert-artillery-overview.png" alt="Desert artillery overview" loading="lazy">
+              <div class="slide-label">ARTILLERY OVERVIEW</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/game6-airbase-fighter-jets.png" alt="Fighter jets on airbase runway" loading="lazy">
+              <div class="slide-label">AIRBASE RUNWAY</div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="carouselPrev('cs6','cd6')">&#8249;</button>
+          <button class="carousel-btn next" onclick="carouselNext('cs6','cd6')">&#8250;</button>
+          <div class="carousel-dots" id="cd6">
+            <div class="carousel-dot active" onclick="carouselGoTo('cs6','cd6',0)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs6','cd6',1)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs6','cd6',2)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs6','cd6',3)"></div>
+            <div class="carousel-dot" onclick="carouselGoTo('cs6','cd6',4)"></div>
+          </div>
+        </div>
+        <div class="game-info">
+          <div class="game-series">Stand-Alone Title · Military Simulation</div>
+          <div class="game-title theme-amber">Desert Storm</div>
+          <div class="game-desc">A high-intensity modern warfare simulation set across scorching desert terrain. Command tank battalions, coordinate Apache helicopter squads, scramble F-15 fighter jets from fortified airbases, and seize ancient desert strongholds in a full-scale combined-arms military campaign.</div>
+          <div class="game-features">
+            <span class="feat-tag a">Tank Battalions</span>
+            <span class="feat-tag a">Fighter Jets</span>
+            <span class="feat-tag a">Apache Helis</span>
+            <span class="feat-tag a">Desert Fortress</span>
+            <span class="feat-tag a">Artillery Systems</span>
+            <span class="feat-tag a">Air-Ground Combat</span>
+            <span class="feat-tag a">Military Simulation</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-engine"><div class="engine-dot"></div> Unity 6 · C#</div>
+            <button class="watch-btn wa" onclick="openModal('SCKDUYbo6So')">
+              <div class="play-icon"></div> Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /standalone-games-grid -->
+
+    <!-- Full game link -->
+    <div class="reveal" style="text-align:center;margin-top:40px">
+      <a href="https://github.com/AMBAR-SHUKLA" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:10px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        View Game Repository
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SOFTWARE PROJECTS ═══ -->
+<section id="software" style="scroll-margin-top:64px">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Engineering Projects</div>
+      <div class="section-title">Software & Systems</div>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Row 1: Backend / AI -->
+    <div style="margin-bottom:10px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--muted)" class="reveal">BACKEND · AI · AUTOMATION</div>
+    <div class="software-grid">
+
+      <div class="proj-card reveal" data-color="gold">
+        <div class="proj-icon gold">🚗</div>
+        <div class="proj-name">Vehicle Telemetry Data Platform</div>
+        <div class="proj-desc">High-throughput backend ingesting, validating and standardising real-time vehicle data streams from parallel sources — containerised with Docker, CI/CD via GitHub Actions. Hybrid OpenMP parallel model accelerates graph computations.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">C++</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">OpenMP</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">SQL</span>
+          <span class="stack-tag">GitHub Actions</span>
+        </div>
+        <a href="https://github.com/AMBAR-SHUKLA" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.1s" data-color="purple">
+        <div class="proj-icon purple">🤖</div>
+        <div class="proj-name">AI Multi-Agent Marketing Automation</div>
+        <div class="proj-desc">Intelligent LangChain framework orchestrating campaign planning, promotional content generation and outreach end-to-end. Autonomous LLM decision-making improved operational efficiency by 30–40%.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">OpenAI API</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">SQL</span>
+          <span class="stack-tag">RAG</span>
+        </div>
+        <a href="https://github.com/AMBAR-SHUKLA" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.2s" data-color="teal">
+        <div class="proj-icon teal">🤖</div>
+        <div class="proj-name">Drone Autonomy AI System</div>
+        <div class="proj-desc">A machine-learning driven autonomous drone navigation system featuring real-time obstacle detection, path planning, and decision-making modules. Combines computer vision with reinforcement learning for adaptive flight control in dynamic environments.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Reinforcement Learning</span>
+          <span class="stack-tag">Computer Vision</span>
+          <span class="stack-tag">Path Planning</span>
+          <span class="stack-tag">AI/ML</span>
+        </div>
+        <a href="https://github.com/AMBAR-SHUKLA/drone-ai" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+
+    </div>
+
+    <!-- Row 2: Security -->
+    <div style="margin-top:36px;margin-bottom:10px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--muted)" class="reveal">CYBERSECURITY · NETWORK DEFENCE</div>
+    <div class="software-grid">
+
+      <div class="proj-card reveal" data-color="teal">
+        <div class="proj-icon teal">🔐</div>
+        <div class="proj-name">Mechanized Web Vulnerability Scanner</div>
+        <div class="proj-desc">Python security tool using OWASP ZAP API to detect SQL Injection, XSS and common CVEs via active and passive scan modes. Generates severity-ranked PDF audit reports. Runs headlessly inside CI/CD pipelines.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">OWASP ZAP</span>
+          <span class="stack-tag">SQL Injection</span>
+          <span class="stack-tag">XSS</span>
+          <span class="stack-tag">PDF Reporting</span>
+          <span class="stack-tag">CI/CD</span>
+        </div>
+        <a href="https://github.com/AMBAR-SHUKLA" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.1s" data-color="teal">
+        <div class="proj-icon teal">🛡️</div>
+        <div class="proj-name">Intrusion Detection System Simulation</div>
+        <div class="proj-desc">A full-stack network intrusion detection simulation that monitors live traffic, applies signature-based and anomaly-based detection algorithms, classifies threats in real-time, and generates incident reports. Designed to model enterprise-level IDS deployments.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Network Security</span>
+          <span class="stack-tag">Anomaly Detection</span>
+          <span class="stack-tag">Traffic Analysis</span>
+          <span class="stack-tag">Threat Classification</span>
+        </div>
+        <a href="https://github.com/AMBAR-SHUKLA/Intrusion-Detection-System-Simulation" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.2s" data-color="teal">
+        <div class="proj-icon teal">🔒</div>
+        <div class="proj-name">Secure File Transfer System</div>
+        <div class="proj-desc">An end-to-end encrypted file transfer system implementing robust cryptographic protocols for secure data exchange. Features key exchange, file integrity verification, and authentication layers — modelled after production-grade secure transmission architectures.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Cryptography</span>
+          <span class="stack-tag">Encryption</span>
+          <span class="stack-tag">Key Exchange</span>
+          <span class="stack-tag">Network Protocols</span>
+          <span class="stack-tag">Authentication</span>
+        </div>
+        <a href="https://github.com/AMBAR-SHUKLA/Secure-File-Transfer-System" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESEARCH ═══ -->
+<section id="research" style="scroll-margin-top:64px;background:var(--surface)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Published Research</div>
+      <div class="section-title">Academic Work</div>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Paper Card -->
+    <div class="reveal">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start;background:var(--surface2);border:1px solid rgba(201,168,76,0.15);border-radius:14px;overflow:hidden">
+
+        <!-- Paper Preview Carousel -->
+        <div style="position:relative;background:#0a0d1c">
+          <div class="carousel-wrap" id="c7" style="height:300px">
+            <div class="carousel-slides" id="cs7">
+              <div class="carousel-slide">
+                <img src="images/research-rsd-page1.png" alt="RSD Paper Page 1 - Abstract and Introduction" loading="lazy">
+                <div class="slide-label">ABSTRACT · INTRODUCTION</div>
+              </div>
+              <div class="carousel-slide">
+                <img src="images/research-rsd-page2.png" alt="RSD Paper Page 2 - Mathematical Framework" loading="lazy">
+                <div class="slide-label">MATHEMATICAL FRAMEWORK</div>
+              </div>
+              <div class="carousel-slide">
+                <img src="images/research-rsd-page3.png" alt="RSD Paper Page 3 - Predictions and Validation" loading="lazy">
+                <div class="slide-label">TESTABLE PREDICTIONS</div>
+              </div>
+              <div class="carousel-slide">
+                <img src="images/research-rsd-page4.png" alt="RSD Paper Page 4 - Conclusion and References" loading="lazy">
+                <div class="slide-label">CONCLUSION · REFERENCES</div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" onclick="carouselPrev('cs7','cd7')">&#8249;</button>
+            <button class="carousel-btn next" onclick="carouselNext('cs7','cd7')">&#8250;</button>
+            <div class="carousel-dots" id="cd7">
+              <div class="carousel-dot active" onclick="carouselGoTo('cs7','cd7',0)"></div>
+              <div class="carousel-dot" onclick="carouselGoTo('cs7','cd7',1)"></div>
+              <div class="carousel-dot" onclick="carouselGoTo('cs7','cd7',2)"></div>
+              <div class="carousel-dot" onclick="carouselGoTo('cs7','cd7',3)"></div>
+            </div>
+          </div>
+          <!-- always-visible nav buttons for this one -->
+          <style>
+            #c7 .carousel-btn { opacity: 1 !important; }
+          </style>
+        </div>
+
+        <!-- Paper Info -->
+        <div style="padding:32px 32px 32px 0">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.25em;color:var(--gold);margin-bottom:10px">IEEE FORMAT · INDEPENDENT RESEARCH · 2025</div>
+          <div style="font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:16px">
+            Randomness–Selection Dynamics:<br>
+            <span style="color:var(--gold-light)">A Unified Cross-Scale Framework<br>for Complexity Emergence</span>
+          </div>
+          <div style="font-size:13px;font-style:italic;color:var(--muted);margin-bottom:20px">Ambar Shukla (Independent Researcher)</div>
+
+          <!-- Abstract excerpt -->
+          <div style="background:rgba(201,168,76,0.05);border-left:2px solid var(--gold);padding:14px 16px;border-radius:0 6px 6px 0;margin-bottom:20px">
+            <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--gold);margin-bottom:8px">ABSTRACT EXCERPT</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.75;font-weight:300">
+              We present <strong style="color:var(--text)">RSD</strong>, a formal cross-domain framework proposing that complexity emergence across physical, chemical, and biological scales arises through the interplay of <strong style="color:var(--text)">stochastic state generation</strong> (randomness) and <strong style="color:var(--text)">probabilistic stabilisation</strong> (selection). The framework yields four falsifiable predictions and is thermodynamically consistent with the Second Law.
+            </div>
+          </div>
+
+          <!-- Key contributions -->
+          <div style="margin-bottom:20px">
+            <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--muted);margin-bottom:12px">KEY CONTRIBUTIONS</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);font-weight:300">
+                <span style="color:var(--gold);font-size:16px;line-height:1;flex-shrink:0">·</span>
+                Precise information-theoretic definitions of randomness, selection and stable state applicable across all physical systems
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);font-weight:300">
+                <span style="color:var(--gold);font-size:16px;line-height:1;flex-shrink:0">·</span>
+                Softmax-weighted selection operator as a formal probabilistic transition probability over a stability landscape
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);font-weight:300">
+                <span style="color:var(--gold);font-size:16px;line-height:1;flex-shrink:0">·</span>
+                Four falsifiable predictions including optimal intermediate-randomness regime and hierarchical complexity stratification
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);font-weight:300">
+                <span style="color:var(--gold);font-size:16px;line-height:1;flex-shrink:0">·</span>
+                Validation pathways via agent-based simulation, digital evolution platforms and chemical reaction networks
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags + CTA -->
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px">
+            <span style="font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:3px 10px;border-radius:4px">Complexity Emergence</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:3px 10px;border-radius:4px">Thermodynamics</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:3px 10px;border-radius:4px">Self-Organisation</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:3px 10px;border-radius:4px">Information Theory</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:3px 10px;border-radius:4px">Complex Systems</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:3px 10px;border-radius:4px">Entropy</span>
+          </div>
+
+          <a href="https://github.com/AMBAR-SHUKLA/Randomness-Selection-Dynamics-A-Unified-Cross-Scale-Framework-for-Complexity-Emergence/" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:10px;font-size:11px;padding:10px 22px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Read Full Paper on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- "More coming" teaser -->
+    <div class="reveal" style="margin-top:28px;padding:16px 20px;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);border-radius:8px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:22px">📡</div>
+      <div>
+        <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold);font-weight:600">More Research In Progress</div>
+        <div style="font-size:13px;color:var(--muted);font-weight:300;margin-top:2px">Additional papers in physics, universal science and complex adaptive systems are currently being written and will be published here.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" style="scroll-margin-top:64px">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Technical Arsenal</div>
+      <div class="section-title">Skills by Role</div>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="skills-tabs reveal">
+      <button class="skill-tab active" onclick="switchTab('t1')">🎮 Game Dev</button>
+      <button class="skill-tab" onclick="switchTab('t2')">⚙️ Backend & Systems</button>
+      <button class="skill-tab" onclick="switchTab('t3')">🛡️ Cybersecurity</button>
+      <button class="skill-tab" onclick="switchTab('t4')">🧪 Software Testing</button>
+    </div>
+
+    <!-- Panel: Game Dev -->
+    <div id="t1" class="skill-panel active">
+      <div class="skill-panel-header">
+        <div class="skill-panel-title">Game Development</div>
+        <div class="skill-panel-sub">Unity · C# · Physics · Audio · Procedural Generation</div>
+      </div>
+      <div class="skills-list">
+        <div class="skill-row"><div class="skill-row-name">Unity Engine</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="90"></div></div><div class="skill-pct">90%</div></div>
+        <div class="skill-row"><div class="skill-row-name">C# Scripting</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="85"></div></div><div class="skill-pct">85%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Procedural Generation</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Game Physics</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="82"></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Animation Systems</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="75"></div></div><div class="skill-pct">75%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Audio Integration</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="78"></div></div><div class="skill-pct">78%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Level Design</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+        <div class="skill-row"><div class="skill-row-name">OOP Architecture</div><div class="skill-bar-track"><div class="skill-bar-fill sf-gold" data-w="87"></div></div><div class="skill-pct">87%</div></div>
+      </div>
+    </div>
+
+    <!-- Panel: Backend -->
+    <div id="t2" class="skill-panel">
+      <div class="skill-panel-header">
+        <div class="skill-panel-title">Backend & System Design</div>
+        <div class="skill-panel-sub">Python · FastAPI · SQL · Docker · Multi-threading · LLM Integration</div>
+      </div>
+      <div class="skills-list">
+        <div class="skill-row"><div class="skill-row-name">Python</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="88"></div></div><div class="skill-pct">88%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Java / C++</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="82"></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-row"><div class="skill-row-name">FastAPI / REST APIs</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="85"></div></div><div class="skill-pct">85%</div></div>
+        <div class="skill-row"><div class="skill-row-name">SQL & RDBMS</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Docker / Kubernetes</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="78"></div></div><div class="skill-pct">78%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Multithreading / Async</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+        <div class="skill-row"><div class="skill-row-name">LangChain / OpenAI API</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="82"></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-row"><div class="skill-row-name">AWS (EC2, S3, IAM)</div><div class="skill-bar-track"><div class="skill-bar-fill sf-blue" data-w="72"></div></div><div class="skill-pct">72%</div></div>
+      </div>
+    </div>
+
+    <!-- Panel: Cybersecurity -->
+    <div id="t3" class="skill-panel">
+      <div class="skill-panel-header">
+        <div class="skill-panel-title">Cybersecurity</div>
+        <div class="skill-panel-sub">OWASP ZAP · SQL Injection · XSS · Web Security · Vulnerability Analysis</div>
+      </div>
+      <div class="skills-list">
+        <div class="skill-row"><div class="skill-row-name">OWASP ZAP</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="82"></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-row"><div class="skill-row-name">SQL Injection / XSS</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="85"></div></div><div class="skill-pct">85%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Web Application Security</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Vulnerability Assessment</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="78"></div></div><div class="skill-pct">78%</div></div>
+        <div class="skill-row"><div class="skill-row-name">TCP/IP · HTTP/HTTPS</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="75"></div></div><div class="skill-pct">75%</div></div>
+        <div class="skill-row"><div class="skill-row-name">CI/CD Security</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="72"></div></div><div class="skill-pct">72%</div></div>
+        <div class="skill-row"><div class="skill-row-name">PDF Audit Reporting</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="76"></div></div><div class="skill-pct">76%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Network Fundamentals</div><div class="skill-bar-track"><div class="skill-bar-fill sf-purple" data-w="74"></div></div><div class="skill-pct">74%</div></div>
+      </div>
+    </div>
+
+    <!-- Panel: Testing -->
+    <div id="t4" class="skill-panel">
+      <div class="skill-panel-header">
+        <div class="skill-panel-title">Software Testing</div>
+        <div class="skill-panel-sub">Unit Testing · CI/CD Pipelines · Debugging · GitHub Actions</div>
+      </div>
+      <div class="skills-list">
+        <div class="skill-row"><div class="skill-row-name">Unit Testing (C++ / Python)</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="82"></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Integration Testing</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="76"></div></div><div class="skill-pct">76%</div></div>
+        <div class="skill-row"><div class="skill-row-name">GitHub Actions CI/CD</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="82"></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Test Case Design</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="78"></div></div><div class="skill-pct">78%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Debugging & Root Cause</div><div class="skill-row-name" style="font-size:0;height:0"></div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="85"></div></div><div class="skill-pct">85%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Code Review Practices</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="78"></div></div><div class="skill-pct">78%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Containerized Test Env</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="74"></div></div><div class="skill-pct">74%</div></div>
+        <div class="skill-row"><div class="skill-row-name">Security Scan Automation</div><div class="skill-bar-track"><div class="skill-bar-fill sf-teal" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+      </div>
+    </div>
+
+    <!-- Certs & Achievements -->
+    <div class="extras-grid" style="margin-top:60px">
+      <div class="reveal-left">
+        <div class="extras-block-title">🏅 Certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">IBM AI Engineering Professional</div>
+              <div class="cert-issuer">Coursera · Dec 2025</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">Cloud Computing (Elite)</div>
+              <div class="cert-issuer">NPTEL · IIT Kharagpur · Apr 2025</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">Generative AI with Large Language Models</div>
+              <div class="cert-issuer">Coursera · Mar 2024</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">Deep Learning with Keras &amp; TensorFlow</div>
+              <div class="cert-issuer">Coursera · Sep 2025</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">Introduction to Software Testing</div>
+              <div class="cert-issuer">Coursera · Feb 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="extras-block-title">🏆 Achievements</div>
+        <div class="achieve-list">
+          <div class="achieve-item">
+            <div class="achieve-icon">💡</div>
+            <div class="achieve-text">Solved <strong>80+ Hard problems</strong> on LeetCode with a focus on dynamic programming, graph theory and concurrent systems.</div>
+          </div>
+          <div class="achieve-item">
+            <div class="achieve-icon">🥇</div>
+            <div class="achieve-text">Ranked in the <strong>Top 10%</strong> of performers in university-level competitive coding contests. (Mar 2024)</div>
+          </div>
+          <div class="achieve-item">
+            <div class="achieve-icon">♟️</div>
+            <div class="achieve-text"><strong>District Medalist</strong> at the Under-19 Chess Championship — reflecting strategic thinking and analytical depth. (Mar 2021)</div>
+          </div>
+          <div class="achieve-item">
+            <div class="achieve-icon">🎮</div>
+            <div class="achieve-text">Shipped <strong>Mystery Temple Run</strong> — a multi-biome 3D endless runner with 4 fully designed game worlds built in Unity 6.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" style="scroll-margin-top:64px">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">The Portal</div>
+      <div class="section-title">Get In Touch</div>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <blockquote class="contact-quote">
+          "Every great game starts with a conversation. Every great system starts with a question. Whether you're a studio, a startup, or a fellow builder — let's make something extraordinary."
+        </blockquote>
+        <div class="contact-avail">
+          <div class="contact-avail-title">CURRENTLY AVAILABLE FOR</div>
+          <div class="avail-list">
+            <span class="avail-tag">Game Dev Roles</span>
+            <span class="avail-tag">Unity Collaborations</span>
+            <span class="avail-tag">Backend Engineering</span>
+            <span class="avail-tag">Cybersecurity Internships</span>
+            <span class="avail-tag">Software Testing Roles</span>
+            <span class="avail-tag">Freelance Projects</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-links reveal-right">
+        <a class="clink" href="https://github.com/AMBAR-SHUKLA" target="_blank">
+          <div class="clink-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="clink-label">GitHub</div>
+            <div class="clink-val">github.com/AMBAR-SHUKLA</div>
+          </div>
+        </a>
+        <a class="clink" href="https://linkedin.com/in/ambarshukla2026" target="_blank">
+          <div class="clink-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="clink-label">LinkedIn</div>
+            <div class="clink-val">linkedin.com/in/ambarshukla2026</div>
+          </div>
+        </a>
+        <a class="clink" href="mailto:digambarshukla6@gmail.com">
+          <div class="clink-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </div>
+          <div>
+            <div class="clink-label">Email</div>
+            <div class="clink-val">digambarshukla6@gmail.com</div>
+          </div>
+        </a>
+        <a class="clink" href="tel:+919628228149">
+          <div class="clink-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.29-1.29a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="clink-label">Phone</div>
+            <div class="clink-val">+91 9628228149</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">✦ &nbsp; AMBAR SHUKLA</div>
+  <div class="footer-right">GAME DEV &nbsp;·&nbsp; SOFTWARE ENGINEER &nbsp;·&nbsp; RESEARCHER &nbsp;·&nbsp; 2026</div>
+</footer>
+
+<!-- ═══ VIDEO MODAL ═══ -->
+<div id="videoModal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalVideoContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+
+/* ── Star Canvas ── */
+(function(){
+  const canvas = document.getElementById('starCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function initStars(){
+    stars = [];
+    for(let i=0;i<160;i++){
+      stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.5+0.3,
+        alpha: Math.random(),
+        speed: Math.random()*0.005+0.001
+      });
+    }
+  }
+  function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+      s.alpha += s.speed;
+      if(s.alpha>1||s.alpha<0) s.speed*=-1;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,190,255,${Math.abs(s.alpha)})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  window.addEventListener('resize',()=>{resize();initStars();});
+  resize(); initStars(); drawStars();
+})();
+
+/* ── Navigation ── */
+function navScroll(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const offset = id==='hero' ? 0 : 64;
+  const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+  window.scrollTo({top, behavior:'smooth'});
+}
+function toggleMenu(){
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+window.addEventListener('scroll',function(){
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('scrolled', window.scrollY>50);
+  // Update active nav link
+  const sections = ['hero','about','games','software','research','skills','contact'];
+  const links = document.querySelectorAll('.nav-link');
+  let current = 'hero';
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 100) current = id;
+  });
+  links.forEach(l=>{
+    l.classList.remove('active');
+    const s = l.getAttribute('onclick');
+    if(s && s.includes("'"+current+"'")) l.classList.add('active');
+  });
+});
+
+/* ── YouTube Hero Player ── */
+var heroPlayer, heroReady = false;
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+function onYouTubeIframeAPIReady(){
+  heroPlayer = new YT.Player('hero-yt-player',{
+    videoId:'b_ELVt5f4vs',
+    playerVars:{
+      autoplay:1, mute:1, controls:0, loop:1,
+      playlist:'b_ELVt5f4vs', modestbranding:1,
+      showinfo:0, rel:0, iv_load_policy:3, playsinline:1
+    },
+    events:{
+      onReady:function(e){
+        heroReady=true;
+        e.target.playVideo();
+      }
+    }
+  });
+}
+// Pause/resume when hero leaves/enters viewport
+(function(){
+  const hero = document.getElementById('hero');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!heroReady||!heroPlayer) return;
+      try{
+        if(e.isIntersecting){ heroPlayer.playVideo(); }
+        else { heroPlayer.pauseVideo(); }
+      }catch(err){}
+    });
+  },{threshold:0.1});
+  obs.observe(hero);
+})();
+
+/* ── Image Carousels ── */
+const carouselState = {};
+function initCarousel(slidesId){
+  const slides = document.getElementById(slidesId);
+  if(!slides) return;
+  const count = slides.children.length;
+  carouselState[slidesId] = {current:0, count};
+}
+function carouselGoTo(slidesId, dotsId, n){
+  const s = document.getElementById(slidesId);
+  const d = document.getElementById(dotsId);
+  if(!s||!d) return;
+  const count = s.children.length;
+  n = ((n%count)+count)%count;
+  carouselState[slidesId] = carouselState[slidesId]||{};
+  carouselState[slidesId].current = n;
+  s.style.transform = `translateX(-${n*100}%)`;
+  d.querySelectorAll('.carousel-dot').forEach((dot,i)=>{
+    dot.classList.toggle('active', i===n);
+  });
+}
+function carouselNext(slidesId, dotsId){
+  const st = carouselState[slidesId]||{current:0};
+  const count = document.getElementById(slidesId)?.children.length||1;
+  carouselGoTo(slidesId, dotsId, st.current+1);
+}
+function carouselPrev(slidesId, dotsId){
+  const st = carouselState[slidesId]||{current:0};
+  const count = document.getElementById(slidesId)?.children.length||1;
+  carouselGoTo(slidesId, dotsId, st.current-1);
+}
+// Auto-advance carousels
+const carousels = [
+  ['cs1','cd1'],['cs2','cd2'],['cs3','cd3'],['cs4','cd4'],
+  ['cs5','cd5'],['cs6','cd6'],['cs7','cd7']
+];
+carousels.forEach(([sid,did])=>{
+  initCarousel(sid);
+  let timer = setInterval(()=>carouselNext(sid,did), 3500);
+  const wrap = document.getElementById(sid)?.closest('.carousel-wrap');
+  if(wrap){
+    wrap.addEventListener('mouseenter',()=>clearInterval(timer));
+    wrap.addEventListener('mouseleave',()=>{
+      timer = setInterval(()=>carouselNext(sid,did), 3500);
+    });
+  }
+});
+
+/* ── Skills Tab Switcher ── */
+function switchTab(tabId){
+  document.querySelectorAll('.skill-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.skill-tab').forEach(t=>t.classList.remove('active'));
+  const panel = document.getElementById(tabId);
+  if(panel){ panel.classList.add('active'); animateBarsInPanel(panel); }
+  const tabs = document.querySelectorAll('.skill-tab');
+  const idx = ['t1','t2','t3','t4'].indexOf(tabId);
+  if(tabs[idx]) tabs[idx].classList.add('active');
+}
+function animateBarsInPanel(panel){
+  panel.querySelectorAll('.skill-bar-fill').forEach(bar=>{
+    const w = bar.getAttribute('data-w');
+    bar.style.width = '0%';
+    setTimeout(()=>{ bar.style.width = w+'%'; }, 80);
+  });
+}
+
+/* ── Scroll Reveal ── */
+const revealObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Also animate skill bars if inside active panel
+      if(e.target.classList.contains('skill-panel') && e.target.classList.contains('active')){
+        animateBarsInPanel(e.target);
+      }
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.skill-panel').forEach(el=>{
+  revealObs.observe(el);
+});
+// Animate first skills panel bars on page load after a delay
+setTimeout(()=>{
+  const firstPanel = document.getElementById('t1');
+  if(firstPanel) animateBarsInPanel(firstPanel);
+}, 1200);
+
+/* ── Video Modal ── */
+function openModal(videoId){
+  const modal = document.getElementById('videoModal');
+  const container = document.getElementById('modalVideoContainer');
+  container.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;height:100%;border:none;"></iframe>`;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Pause hero video while modal is open
+  try{ if(heroReady&&heroPlayer) heroPlayer.pauseVideo(); }catch(e){}
+}
+function closeModal(){
+  const modal = document.getElementById('videoModal');
+  document.getElementById('modalVideoContainer').innerHTML = '';
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  // Resume hero video if hero is visible
+  try{
+    const hero = document.getElementById('hero');
+    const rect = hero.getBoundingClientRect();
+    if(rect.top < window.innerHeight && rect.bottom > 0){
+      if(heroReady&&heroPlayer) heroPlayer.playVideo();
+    }
+  }catch(e){}
+}
+// Close modal on Escape key
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+</script>
+</body>
+</html>
